@@ -1,0 +1,1003 @@
+@extends('layouts.vendor')
+@section('styles')
+    <link href="{{ asset('assets/vendor/css/product.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/admin/css/jquery.Jcrop.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/admin/css/Jcrop-style.css') }}" rel="stylesheet" />
+    <style>
+        input[type=checkbox]{
+            width: 20px;
+        }
+        .add-product-content .product-description .body-area .checkbox-wrapper{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            margin-bottom: 0
+        }
+        .add-product-content .product-description .body-area .addProductSubmit-btn{
+            width: 50%;
+        }
+    </style>
+@endsection
+@section('content')
+    <div class="content-area">
+        <div class="mr-breadcrumb">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h4 class="heading">{{ $langg->lang629 }} <a class="add-btn"
+                            href="{{ route('vendor-prod-types') }}"><i class="fas fa-arrow-left"></i>
+                            {{ $langg->lang550 }}</a></h4>
+                    <ul class="links">
+                        <li>
+                            <a href="{{ route('vendor-dashboard') }}">{{ $langg->lang441 }}</a>
+                        </li>
+                        <li>
+                            <a href="javascript:;">{{ $langg->lang444 }} </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('vendor-prod-index') }}">{{ $langg->lang446 }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('vendor-prod-types') }}">{{ $langg->lang445 }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('vendor-prod-physical-create') }}">{{ $langg->lang629 }}</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <form id="geniusform" action="{{ route('vendor-prod-store') }}" method="POST" enctype="multipart/form-data">
+            {{ csrf_field() }}
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="add-product-content">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="product-description">
+                                    <div class="body-area">
+
+                                        <div class="gocover"
+                                            style="background: url({{ asset('assets/images/' . $gs->admin_loader) }}) no-repeat scroll center center rgba(45, 45, 45, 0.5);">
+                                        </div>
+
+
+                                        @include('includes.vendor.form-both')
+
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Name') }}* </h4>
+                                                    <p class="sub-heading">EN</p>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="en" data-name="name"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Name') }}" name="name" required="">
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Name') }} </h4>
+                                                    <p class="sub-heading">AR</p>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="ar" data-name="name"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Name') }}" name="name_ar">
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Name') }} </h4>
+                                                    <p class="sub-heading">TR</p>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="tr" data-name="name"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Name') }}" name="name_tr">
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Name') }} </h4>
+                                                    <p class="sub-heading">FR</p>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="fr" data-name="name"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Name') }}" name="name_fr">
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Name') }} </h4>
+                                                    <p class="sub-heading">CH</p>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="ch" data-name="name"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Name') }}" name="name_ch">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Barcode') }}* </h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Barcode') }}" name="barcode"
+                                                    required="">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Sku') }}* </h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Product Sku') }}" name="sku"
+                                                    required=""
+                                                    value="{{ Str::random(3) . substr(time(), 6, 8) . Str::random(3) }}">
+
+                                                <div class="checkbox-wrapper">
+                                                    <input type="checkbox" name="product_condition_check"
+                                                        class="checkclick" id="conditionCheck" value="1">
+                                                    <label
+                                                        for="conditionCheck">{{ __('Allow Product Condition') }}</label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        {{--  <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang793 }}* </h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ $langg->lang794 }}" name="sku" required=""
+                                                    value="{{ Str::random(3) . substr(time(), 6, 8) . Str::random(3) }}">
+
+                                                <div class="checkbox-wrapper">
+                                                    <input type="checkbox" name="product_condition_check"
+                                                        class="checkclick" id="conditionCheck" value="1">
+                                                    <label for="conditionCheck">{{ $langg->lang633 }}</label>
+                                                </div>
+
+                                            </div>
+                                        </div>  --}}
+
+                                        {{--  <div class="showbox">
+
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">{{ $langg->lang634 }}*</h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <select name="product_condition">
+                                                        <option value="2">{{ $langg->lang635 }}</option>
+                                                        <option value="1">{{ $langg->lang636 }}</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>  --}}
+
+                                        <div class="showbox">
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">{{ __('Product Condition') }}*</h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <select name="product_condition">
+                                                        <option value="2">{{ __('New') }}</option>
+                                                        <option value="1">{{ __('Used') }}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang637 }}*</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <select id="cat" name="category_id" required="">
+                                                    <option value="">{{ $langg->lang691 }}</option>
+                                                    @foreach ($cats as $cat)
+                                                        <option data-href="{{ route('vendor-subcat-load', $cat->id) }}"
+                                                            value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang638 }}*</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <select id="subcat" name="subcategory_id" disabled="">
+                                                    <option value="">{{ $langg->lang639 }}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang640 }}*</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <select id="childcat" name="childcategory_id" disabled="">
+                                                    <option value="">{{ $langg->lang641 }}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <a href="#" class="add-btn open-attribute-modal">
+                                                    {{ __('Attributes') }}
+                                                </a>
+                                            </div>
+                                        </div>
+                                           {{-- <div id="catAttributes"></div>
+                                    <div id="subcatAttributes"></div>
+                                    <div id="childcatAttributes"></div> --}}
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <ul class="list">
+                                                    <li>
+                                                        <input class="checkclick1" name="shipping_time_check"
+                                                            type="checkbox" id="check1" value="1">
+                                                        <label
+                                                            for="check1">{{ __('Allow Estimated Shipping Time') }}</label>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="showbox">
+
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">
+                                                            {{ __('Product Estimated Shipping Time') }}* </h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <input type="text" class="input-field"
+                                                        placeholder="{{ __('Estimated Shipping Time') }}" name="ship">
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                         <div class="showbox">
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <div class="featured-keyword-area">
+                                                        <div class="feature-tag-top-filds" id="whole-section">
+                                                            <div class="feature-area">
+                                                                <span class="remove whole-remove"><i
+                                                                        class="fas fa-times"></i></span>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <input type="number" name="whole_sell_qty[]"
+                                                                            class="input-field"
+                                                                            placeholder="{{ __('Enter Quantity') }}"
+                                                                            min="0">
+                                                                    </div>
+
+                                                                    <div class="col-lg-6">
+                                                                        <input type="number" name="whole_sell_discount[]"
+                                                                            class="input-field"
+                                                                            placeholder="{{ __('Enter Discount Percentage') }}"
+                                                                            min="0" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <a href="javascript:;" id="whole-btn" class="add-fild-btn"><i
+                                                                class="icofont-plus"></i>
+                                                            {{ __('Add More Field') }}</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" id="stckprod">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Product Stock Alert') }}</h4>
+                                                    <p class="sub-heading">
+                                                        {{ __('(Leave Empty will Show An Alert Default: 5 Items)') }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input name="stock_alert" type="text" class="input-field"
+                                                    placeholder="{{ __('e.g 5') }}">
+                                                <div class="checkbox-wrapper">
+                                                    <input type="checkbox" name="is_delivery_option" class="checkclick"
+                                                        id="allowProductDelivery" value="1">
+                                                    <label
+                                                        for="allowProductDelivery">{{ __('Allow Product Delivery Option ') }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="showbox">
+
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">{{ __('Product Delivery Option ') }} *</h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    {{-- <select id="product_measure">
+                                                        <option value="">{{ __('None') }}</option>
+                                                        <option value="Gram">{{ __('Gram') }}</option>
+                                                        <option value="Kilogram">{{ __('Kilogram') }}</option>
+                                                        <option value="Litre">{{ __('Litre') }}</option>
+                                                        <option value="Pound">{{ __('Pound') }}</option>
+                                                        <option value="Custom">{{ __('Custom') }}</option>
+                                                    </select> --}}
+                                                    <div class="text-editor">
+                                                        <textarea class="nic-edit-p" name="delivery_option" id="delivery_option"></textarea>
+                                                    </div>
+                                                </div>
+                                                {{-- <div class="col-lg-6 hidden" id="measure">
+                                                    <input name="measure" type="text" id="measurement"
+                                                        class="input-field" placeholder="{{ __('Enter Unit') }}">
+                                                </div> --}}
+                                            </div>
+
+                                        </div>
+
+                                        {{--  <div class="showbox">
+
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">{{ $langg->lang672 }}*</h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <select id="product_measure">
+                                                        <option value="">{{ $langg->lang673 }}</option>
+                                                        <option value="Gram">{{ $langg->lang674 }}</option>
+                                                        <option value="Kilogram">{{ $langg->lang675 }}</option>
+                                                        <option value="Litre">{{ $langg->lang676 }}</option>
+                                                        <option value="Pound">{{ $langg->lang677 }}</option>
+                                                        <option value="Custom">{{ $langg->lang678 }}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-lg-6 hidden" id="measure">
+                                                    <input name="measure" type="text" id="measurement"
+                                                        class="input-field" placeholder="{{ $langg->lang679 }}">
+                                                </div>
+                                            </div>
+
+                                        </div>  --}}
+
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Description') }} EN*
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="en" data-name="details"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="details" id="details"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Description') }} AR*
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="ar" data-name="details"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="details_ar" id="details_ar"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Description') }} FR
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="fr" data-name="details"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="details_fr" id="details_fr"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Description') }} TR
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="tr" data-name="details"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="details_tr" id="details_tr"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Description') }} CH
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="ch" data-name="details"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="details_ch" id="details_ch"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Buy/Return Policy') }} EN*
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="en" data-name="policy"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="policy" id="policy"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Buy/Return Policy') }} AR*
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="ar" data-name="policy"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="policy_ar" id="policy_ar"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Buy/Return Policy') }} TR
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="tr" data-name="policy"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="policy_tr" id="policy_tr"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Buy/Return Policy') }} FR
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="fr" data-name="policy"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="policy_fr" id="policy_fr"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row translate-container">
+                                            <div class="col-lg-12 flex justify-content-space-between">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ __('Product Buy/Return Policy') }} CH
+                                                    </h4>
+                                                </div>
+                                                <div class="right-area">
+                                                    <span class="fa fa-language hand translate-text"
+                                                        title="Click to translate other fields according to this field"
+                                                        data-from="ch" data-name="policy"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="text-editor">
+                                                    <textarea class="nic-edit-p" name="policy_ch" id="policy_ch"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="checkbox-wrapper">
+                                                    <input type="checkbox" name="seo_check" value="1"
+                                                        class="checkclick" id="allowProductSEO" value="1">
+                                                    <label for="allowProductSEO">{{ $langg->lang683 }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="showbox">
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">{{ $langg->lang684 }} *</h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <ul id="metatags" class="myTags">
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">
+                                                            {{ $langg->lang685 }} *
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <div class="text-editor">
+                                                        <textarea name="meta_description" class="input-field" placeholder="{{ $langg->lang685 }}"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{-- Lama Edit --}}
+                                        {{--  <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang835 }}</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ $langg->lang835 }}" name="width" value="">
+
+                                            </div>
+                                        </div>  --}}
+
+                                        {{--  <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang836 }}</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ $langg->lang836 }}" name="height" value="">
+
+                                            </div>
+                                        </div>  --}}
+
+                                        {{--  <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang837 }}</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="text" class="input-field"
+                                                    placeholder="{{ $langg->lang837 }}" name="weight" value="">
+
+                                            </div>
+                                        </div>  --}}
+                                        <div class="row">
+                                            <div class="col-lg-12 text-center">
+                                                <button class="addProductSubmit-btn"
+                                                    type="submit">{{ $langg->lang690 }}</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="add-product-content">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="product-description">
+                                    <div class="body-area">
+
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang511 }} *</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="img-upload custom-image-upload">
+                                                    <div id="image-preview" class="img-preview"
+                                                        style="background: url({{ asset('assets/vendor/images/upload.png') }});">
+                                                        <label for="image-upload" class="img-label"
+                                                            id="image-label"><i
+                                                                class="icofont-upload-alt"></i>{{ $langg->lang512 }}</label>
+                                                        <input type="file" name="photo" class="img-upload-p"
+                                                            id="image-upload" required>
+                                                    </div>
+                                                    <p class="img-alert mt-2 text-danger d-none"></p>
+                                                    <p class="text">
+                                                        {{ isset($langg->lang805) ? $langg->lang805 : 'Prefered Size: (800x800) or Square Size.' }}
+                                                    </p>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                        <input type="file" name="gallery[]" class="hidden" id="uploadgallery"
+                                            accept="image/*" multiple>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ $langg->lang644 }} *
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <a href="#" class="set-gallery" data-toggle="modal"
+                                                    data-target="#setgallery">
+                                                    <i class="icofont-plus"></i> {{ $langg->lang645 }}
+                                                </a>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">
+                                                        {{ $langg->lang664 }}*
+                                                    </h4>
+                                                    <p class="sub-heading">
+                                                        ({{ $langg->lang665 }} {{ $sign->name }})
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input name="price" step="0.1" type="number" class="input-field"
+                                                    placeholder="{{ $langg->lang666 }}" required="" min="0">
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang667 }}*</h4>
+                                                    <p class="sub-heading">{{ $langg->lang668 }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input name="previous_price" step="0.1" type="number"
+                                                    class="input-field" placeholder="{{ $langg->lang666 }}" min="0">
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ __('Youtube Video URL') }}*</h4>
+                                                    <p class="sub-heading">{{ __('(Optional)') }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input name="youtube" type="text" class="input-field"
+                                                    placeholder="{{ __('Enter Youtube Video URL') }}">
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="featured-keyword-area">
+                                                    <div class="left-area">
+                                                        <h4 class="heading">{{ $langg->lang686 }}</h4>
+                                                    </div>
+
+                                                    <div class="feature-tag-top-filds" id="feature-section">
+                                                        <div class="feature-area">
+                                                            <span class="remove feature-remove"><i
+                                                                    class="fas fa-times"></i></span>
+                                                            <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <input type="text" name="features[]"
+                                                                        class="input-field"
+                                                                        placeholder="{{ $langg->lang687 }}">
+                                                                </div>
+
+                                                                <div class="col-lg-6">
+                                                                    <div class="input-group colorpicker-component cp">
+                                                                        <input type="text" name="colors[]" value="#000000"
+                                                                            class="input-field cp" />
+                                                                        <span class="input-group-addon"><i></i></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <a href="javascript:;" id="feature-btn" class="add-fild-btn"><i
+                                                            class="icofont-plus"></i> {{ $langg->lang688 }}</a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="left-area">
+                                                    <h4 class="heading">{{ $langg->lang689 }} *</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <ul id="tags" class="myTags">
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" name="type" value="Physical">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal fade" id="setgallery" tabindex="-1" role="dialog" aria-labelledby="setgallery"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered  modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">{{ $langg->lang619 }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="top-area">
+                        <div class="row">
+                            <div class="col-sm-6 text-right">
+                                <div class="upload-img-btn">
+                                    <label id="prod_gallery"><i
+                                            class="icofont-upload-alt"></i>{{ $langg->lang620 }}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <a href="javascript:;" class="upload-done" data-dismiss="modal"> <i
+                                        class="fas fa-check"></i> {{ $langg->lang621 }}</a>
+                            </div>
+                            <div class="col-sm-12 text-center">( <small>{{ $langg->lang622 }}</small> )</div>
+                        </div>
+                    </div>
+                    <div class="gallery-images">
+                        <div class="selected-image">
+                            <div class="row">
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @include('vendor.product.edit.attribute')
+@endsection
+
+@section('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+        integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  
+
+@include('vendor.product.edit.attribute_script')
+
+    <script src="{{ asset('assets/admin/js/jquery.Jcrop.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/jquery.SimpleCropper.js') }}"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+        // Gallery Section Insert
+
+        $(document).on('click', '.remove-img', function() {
+            var id = $(this).find('input[type=hidden]').val();
+            $('#galval' + id).remove();
+            $(this).parent().parent().remove();
+        });
+
+        $(document).on('click', '#prod_gallery', function() {
+            $('#uploadgallery').click();
+            $('.selected-image .row').html('');
+            $('#geniusform').find('.removegal').val(0);
+        });
+
+
+        $("#uploadgallery").change(function() {
+            var total_file = document.getElementById("uploadgallery").files.length;
+            for (var i = 0; i < total_file; i++) {
+                $('.selected-image .row').append('<div class="col-sm-6">' +
+                    '<div class="img gallery-img">' +
+                    '<span class="remove-img"><i class="fas fa-times"></i>' +
+                    '<input type="hidden" value="' + i + '">' +
+                    '</span>' +
+                    '<a href="' + URL.createObjectURL(event.target.files[i]) + '" target="_blank">' +
+                    '<img src="' + URL.createObjectURL(event.target.files[i]) + '" alt="gallery image">' +
+                    '</a>' +
+                    '</div>' +
+                    '</div> '
+                );
+                $('#geniusform').append('<input type="hidden" name="galval[]" id="galval' + i +
+                    '" class="removegal" value="' + i + '">')
+            }
+
+        });
+
+        // Gallery Section Insert Ends
+    </script>
+
+    <script type="text/javascript">
+        $('.cropme').simpleCropper();
+    </script>
+
+
+    <script src="{{ asset('assets/admin/js/product.js') }}"></script>
+@endsection
